@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030711">
+<title>赛事规则与报名 | LuHvH</title>
+<meta name="description" content="LuHacker杯个人第一届起床战争HvH/空岛战争HvH赛事规则、时间、报名方式、奖励与注意事项。">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="rules.css">
+</head>
+<body class="rules-page">
+  <div class="ambient" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="aurora aurora--left"></div>
+    <div class="aurora aurora--right"></div>
+    <div class="aurora aurora--core"></div>
+    <div class="energy-beam energy-beam--left"></div>
+    <div class="energy-beam energy-beam--right"></div>
+    <div class="grid-floor"></div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="frame" aria-hidden="true">
+    <i class="frame-corner frame-corner--tl"></i>
+    <i class="frame-corner frame-corner--tr"></i>
+    <i class="frame-corner frame-corner--bl"></i>
+    <i class="frame-corner frame-corner--br"></i>
+    <span class="frame-code frame-code--left">RULESET // 01</span>
+    <span class="frame-code frame-code--right">LUHVH.ARCHIVE</span>
+  </div>
+
+  <div class="reading-progress" aria-hidden="true"><i id="readingBar"></i></div>
+
+  <div class="page page--rules">
+    <header class="rules-hero">
+      <div class="topbar">
+        <a class="brand" href="index.html" aria-label="返回 LuHvH 赛事进程">
+          <span class="brand-glyph">L</span>
+          <div class="brand-copy">
+            <b>LUHVH</b>
+            <span>EVENT CONTROL</span>
+          </div>
+        </a>
+        <div class="rules-topbar-meta">
+          <span class="live-chip"><i></i>OFFICIAL BRIEFING</span>
+          <span class="topbar-divider"></span>
+          <span>RULESET 01</span>
+          <span class="topbar-divider"></span>
+          <a class="back-link" href="index.html">← 返回赛事进程</a>
+        </div>
+      </div>
+
+      <div class="rules-hero-grid">
+        <div class="rules-hero-copy">
+          <p class="eyebrow"><span class="eyebrow-index">02</span><span>LUHACKER CUP</span><span class="eyebrow-line"></span><span>RULES &amp; ENTRY</span></p>
+          <h1 class="rules-title">赛事规则<span class="rules-title-slash">/</span><em>报名详情</em></h1>
+          <p class="rules-subtitle" data-config="event.subtitle">LuHacker杯个人第一届起床战争HvH/空岛战争HvH即将开启</p>
+          <div class="rules-chips">
+            <span class="rule-chip"><i class="rule-chip-dot rule-chip-dot--cyan"></i><span data-config="event.format">1v1</span></span>
+            <span class="rule-chip">普通匹配</span>
+            <span class="rule-chip">可预调参数</span>
+            <span class="rule-chip">个人举办</span>
+            <span class="rule-chip rule-chip--warn">非 Nova 官方赛事</span>
+          </div>
+          <p class="rules-hero-note">以下内容根据 Lu 发布的赛事原帖整理，最终解释权归 Lu 所有。</p>
+        </div>
+
+        <aside class="status-card" aria-label="赛事摘要">
+          <div class="status-top">
+            <span>EVENT DOSSIER</span>
+            <b><i></i>PREPARING</b>
+          </div>
+          <dl class="status-list">
+            <div><dt>STATUS</dt><dd data-config="event.status">筹备中 · 报名即将开启</dd></div>
+            <div><dt>FORMAT</dt><dd data-config="event.format">1v1</dd></div>
+            <div><dt>PLAYERS</dt><dd data-config="competition.participants">16</dd></div>
+            <div><dt>MODE</dt><dd data-config="event.mode">普通匹配 / 可预调参数</dd></div>
+            <div><dt>HOST</dt><dd data-config="event.host">LuHacker / Lu</dd></div>
+            <div><dt>ENTRY</dt><dd>QQ <span data-config="contact.lu_qq">1434231270</span></dd></div>
+          </dl>
+          <div class="status-foot"><span>RULESET v1.0</span><span>LUHVH // 01</span></div>
+        </aside>
+      </div>
+
+      <div class="rules-hero-line" aria-hidden="true"></div>
+    </header>
+
+    <div class="rules-layout">
+      <aside class="brief-nav" aria-label="规则目录">
+        <div class="brief-nav-box">
+          <p class="brief-nav-label">BRIEF INDEX <span>目录</span></p>
+          <nav class="brief-nav-list">
+            <a href="#format" class="is-active" aria-current="location"><span>01</span><b>赛制</b><em>FORMAT</em></a>
+            <a href="#time"><span>02</span><b>时间</b><em>SCHEDULE</em></a>
+            <a href="#entry"><span>03</span><b>报名</b><em>ENTRY</em></a>
+            <a href="#rewards"><span>04</span><b>奖励</b><em>REWARDS</em></a>
+            <a href="#rules"><span>05</span><b>规则</b><em>RULESET</em></a>
+            <a href="#notes"><span>06</span><b>备注</b><em>NOTICE</em></a>
+          </nav>
+          <div class="brief-nav-actions">
+            <a class="brief-nav-preview" href="index.html">← 返回赛事进程</a>
+            <a class="brief-nav-source" href="https://www.mcnova.top/forum/d/2e94bf11-d043-4fe4-a3c4-1fd61e98e588" target="_blank" rel="noopener noreferrer">论坛原帖 ↗</a>
+          </div>
+        </div>
+      </aside>
+
+      <main class="brief-main">
+        <section class="brief-section" id="format" style="--sec-accent: var(--cyan);">
+          <header class="brief-section-head">
+            <span class="brief-no">01</span>
+            <div class="brief-head-copy">
+              <h2>赛制<span>/</span><em>FORMAT</em></h2>
+              <p>海选 → 半决赛 → 决赛</p>
+            </div>
+            <span class="brief-code">SEC.01</span>
+          </header>
+          <p class="brief-lead">包含海选、半决赛和决赛。比赛在普通匹配上进行，<strong>可预调参数</strong>。</p>
+          <div class="format-grid">
+            <article class="format-card">
+              <div class="format-top"><span class="format-tag">Q-01</span><span class="format-en">QUALIFIER</span></div>
+              <h3>海选</h3>
+              <div class="format-spec"><strong data-config="event.format">1v1</strong><span data-config="rules.qualifier_mode">按外挂强度排赛</span></div>
+              <p data-config="rules.qualifier_desc">采用 3 局 2 胜机制。</p>
+            </article>
+            <article class="format-card">
+              <div class="format-top"><span class="format-tag">S-01</span><span class="format-en">SEMIFINAL</span></div>
+              <h3>半决赛</h3>
+              <div class="format-spec"><strong data-config="event.format">1v1</strong><span data-config="rules.semifinal_mode">随机顺序</span></div>
+              <p data-config="rules.semifinal_desc">半决赛按随机顺序进行。</p>
+            </article>
+            <article class="format-card format-card--final">
+              <div class="format-top"><span class="format-tag">F-01</span><span class="format-en">GRAND FINAL</span></div>
+              <h3>决赛</h3>
+              <div class="format-spec"><strong data-config="event.format">1v1</strong><span data-config="rules.final_mode">超级 HvH</span></div>
+              <p data-config="rules.final_desc">采用一局定胜负机制。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="brief-section" id="time" style="--sec-accent: var(--violet);">
+          <header class="brief-section-head">
+            <span class="brief-no">02</span>
+            <div class="brief-head-copy">
+              <h2>时间<span>/</span><em>SCHEDULE</em></h2>
+              <p>报名与比赛时间节点</p>
+            </div>
+            <span class="brief-code">SEC.02</span>
+          </header>
+          <ol class="time-line">
+            <li class="time-item">
+              <span class="time-node">01</span>
+              <div class="time-body">
+                <span class="time-label">报名开启</span>
+                <strong class="time-value"><em class="time-tba" data-config="schedule.open">待公布</em></strong>
+                <small data-config="schedule.open_note">具体日期由 Lu 后续公布</small>
+              </div>
+            </li>
+            <li class="time-item">
+              <span class="time-node">02</span>
+              <div class="time-body">
+                <span class="time-label">报名截止</span>
+                <strong class="time-value" data-config="schedule.close">报名开启后 10 天</strong>
+                <small data-config="schedule.close_note">报名窗口约 10 天</small>
+              </div>
+            </li>
+            <li class="time-item">
+              <span class="time-node">03</span>
+              <div class="time-body">
+                <span class="time-label">海选</span>
+                <strong class="time-value" data-config="schedule.qualifier">报名截止后数日内</strong>
+                <small data-config="schedule.qualifier_note">具体场次以群内通知为准</small>
+              </div>
+            </li>
+            <li class="time-item">
+              <span class="time-node">04</span>
+              <div class="time-body">
+                <span class="time-label">决赛</span>
+                <strong class="time-value" data-config="schedule.final">海选结束后 1–10 天内</strong>
+                <small data-config="schedule.final_note">决赛具体时间由 Lu 安排</small>
+              </div>
+            </li>
+          </ol>
+          <p class="inline-note"><span class="inline-note-mark">!</span><span data-config="schedule.note">具体日期以 Lu 后续公布为准，开赛提醒和赛程通知会在 QQ 群同步。</span></p>
+        </section>
+
+        <section class="brief-section" id="entry" style="--sec-accent: var(--cyan-soft);">
+          <header class="brief-section-head">
+            <span class="brief-no">03</span>
+            <div class="brief-head-copy">
+              <h2>报名<span>/</span><em>ENTRY</em></h2>
+              <p>通过 Lu 的 QQ 私聊报名</p>
+            </div>
+            <span class="brief-code">SEC.03</span>
+          </header>
+          <ol class="entry-list">
+            <li class="entry-step">
+              <span class="entry-no">01</span>
+              <div class="entry-content">
+                <h3>加 Lu QQ</h3>
+                <p>添加 Lu 的 QQ，用于报名和赛事沟通。</p>
+                <div class="entry-contact">
+                  <code data-config="contact.lu_qq">1434231270</code>
+                  <button class="copy-btn entry-copy" type="button" data-copy="1434231270" data-config-copy="contact.lu_qq" aria-label="复制 Lu 的 QQ 号">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"></path></svg>
+                    <span>复制</span>
+                  </button>
+                </div>
+              </div>
+            </li>
+            <li class="entry-step">
+              <span class="entry-no">02</span>
+              <div class="entry-content">
+                <h3>私聊 Lu 报名</h3>
+                <p>发送以下报名信息，并附上你的客户端：</p>
+                <div class="entry-code" data-config="entry.format">第一届起床战争HvH/空岛战争HvH + 你的客户端</div>
+              </div>
+            </li>
+            <li class="entry-step">
+              <span class="entry-no">03</span>
+              <div class="entry-content">
+                <h3>确认比赛时间</h3>
+                <p data-config="entry.time_note">个人的比赛时间会由你的客户端而变更。</p>
+              </div>
+            </li>
+            <li class="entry-step">
+              <span class="entry-no">04</span>
+              <div class="entry-content">
+                <h3>加入 LuHvH 群</h3>
+                <p>开赛提醒和赛程通知都在群里。</p>
+                <div class="entry-contact">
+                  <code data-config="contact.qq_group">1135816845</code>
+                  <button class="copy-btn entry-copy" type="button" data-copy="1135816845" data-config-copy="contact.qq_group" aria-label="复制 LuHvH QQ群号">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"></path></svg>
+                    <span>复制</span>
+                  </button>
+                </div>
+              </div>
+            </li>
+            <li class="entry-step">
+              <span class="entry-no">05</span>
+              <div class="entry-content">
+                <h3>查看赛事预览</h3>
+                <p>赛事预览即将在 <a class="entry-link" href="https://HvHSOC.lu-win.cn/" target="_blank" rel="noopener noreferrer" data-config="entry.preview_url" data-config-href="entry.preview_url">https://HvHSOC.lu-win.cn/</a> 上线（非实时更新），QQ群号也会在此网站发布。</p>
+              </div>
+            </li>
+          </ol>
+          <p class="inline-note"><span class="inline-note-mark">!</span><span data-config="entry.data_note">报名入口和赛程以 Lu 提供的数据为准。</span></p>
+        </section>
+
+        <section class="brief-section" id="rewards" style="--sec-accent: var(--gold);">
+          <header class="brief-section-head">
+            <span class="brief-no">04</span>
+            <div class="brief-head-copy">
+              <h2>奖励<span>/</span><em>REWARDS</em></h2>
+              <p>冠军 · 亚军 · 季军</p>
+            </div>
+            <span class="brief-code">SEC.04</span>
+          </header>
+          <div class="prize-board rules-prize-board">
+            <article class="prize-row prize-row--champion">
+              <div class="prize-rank">
+                <span class="rank-no">01</span>
+                <div class="rank-copy"><b>冠军<span class="rank-colon">：</span></b><em>CHAMPION</em></div>
+                <svg class="rank-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 7.8 11 12 4.8 16.2 11l4.3-3.5-1.7 11.2H5.2L3.5 7.5Z"></path><path d="M6 19.2h12"></path></svg>
+              </div>
+              <div class="prize-items">
+                <span class="prize-item prize-item--hero" data-config="rewards.champion_1">OpenVape V4.21</span>
+                <span class="prize-sep">/</span>
+                <span class="prize-item" data-config="rewards.champion_2">网易我的世界电脑公益外挂</span>
+                <span class="prize-sep">/</span>
+                <span class="prize-item" data-config="rewards.champion_3">网易我的世界手机版公益外挂</span>
+                <span class="prize-sep">/</span>
+                <span class="prize-item" data-config="rewards.champion_4">PCL2可下载我的世界的版本</span>
+                <span class="prize-pick">任选其一</span>
+              </div>
+            </article>
+            <article class="prize-row prize-row--runner">
+              <div class="prize-rank">
+                <span class="rank-no">02</span>
+                <div class="rank-copy"><b>亚军<span class="rank-colon">：</span></b><em>RUNNER-UP</em></div>
+                <svg class="rank-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19 6v6.2c0 4.7-3 7.2-7 8.6-4-1.4-7-3.9-7-8.6V6l7-2.8Z"></path><path d="m8.8 11.8 2.2 2.2 4.4-4.4"></path></svg>
+              </div>
+              <div class="prize-items">
+                <span class="prize-item" data-config="rewards.runner_1">网易我的世界电脑版公益外挂</span>
+                <span class="prize-sep">/</span>
+                <span class="prize-item" data-config="rewards.runner_2">网易我的世界手机版公益外挂</span>
+                <span class="prize-sep">/</span>
+                <span class="prize-item" data-config="rewards.runner_3">PCL2可下载我的世界的版本</span>
+                <span class="prize-pick">任选其一</span>
+              </div>
+            </article>
+            <article class="prize-row prize-row--third">
+              <div class="prize-rank">
+                <span class="rank-no">03</span>
+                <div class="rank-copy"><b>季军<span class="rank-colon">：</span></b><em>THIRD PLACE</em></div>
+                <svg class="rank-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"></circle><path d="m8.5 9.5-2-5 3.5 2L12 3l2 3.5 3.5-2-2 5"></path><path d="m10.5 12.8 1.5-.9 1.5.9-.4 1.7h-2.2l-.4-1.7Z"></path></svg>
+              </div>
+              <div class="prize-items">
+                <span class="prize-item" data-config="rewards.third_1">PCL2可下载我的世界的版本</span>
+              </div>
+            </article>
+          </div>
+          <p class="prize-note-line">冠军 / 亚军奖励任选其一，季军奖励固定。</p>
+        </section>
+
+        <section class="brief-section" id="rules" style="--sec-accent: var(--magenta);">
+          <header class="brief-section-head">
+            <span class="brief-no">05</span>
+            <div class="brief-head-copy">
+              <h2>规则<span>/</span><em>RULESET</em></h2>
+              <p>参赛资格 · 比赛纪律 · 结果判定</p>
+            </div>
+            <span class="brief-code">SEC.05</span>
+          </header>
+          <div class="rule-list">
+            <div class="rule-item rule-item--critical">
+              <span class="rule-no">R01</span>
+              <p data-config-rich="rules.rule_1"><strong>禁止 Bot 帮参赛、多号参赛</strong>，发现即<strong>取消资格</strong>。</p>
+            </div>
+            <div class="rule-item">
+              <span class="rule-no">R02</span>
+              <p data-config-rich="rules.rule_2">海选：采用 <strong>3 局 2 胜</strong>机制。</p>
+            </div>
+            <div class="rule-item">
+              <span class="rule-no">R03</span>
+              <p data-config-rich="rules.rule_3">决赛：采用<strong>一局定胜负</strong>机制（可重赛，前提为你的对手同意，并且比赛未到 3 局）。</p>
+            </div>
+            <div class="rule-item rule-item--critical">
+              <span class="rule-no">R04</span>
+              <p data-config-rich="rules.rule_4">如被 Nova 服务器封禁，<strong>我(Lu)概不负责，并且取消资格</strong>。</p>
+            </div>
+            <div class="rule-item">
+              <span class="rule-no">R05</span>
+              <p data-config-rich="rules.rule_5">开赛 30 分钟未进场视为缺席，<strong>缺席本场判负</strong>。</p>
+            </div>
+            <div class="rule-item">
+              <span class="rule-no">R06</span>
+              <p data-config-rich="rules.rule_6">比赛结果以 Lu 记录为准，有异议请在<strong>赛后 24 小时内</strong>联系我(Lu)。</p>
+            </div>
+            <div class="rule-item">
+              <span class="rule-no">R07</span>
+              <p data-config-rich="rules.rule_7">Nova 服务器<strong>自带反作弊</strong>，请玩家们自行注意。</p>
+            </div>
+            <div class="rule-item rule-item--critical">
+              <span class="rule-no">R08</span>
+              <p data-config-rich="rules.rule_8"><strong>本次比赛不允许使用崩服、击杀发言、刷屏等影响服务器的功能</strong>，违者直接取消比赛资格。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="brief-section" id="notes" style="--sec-accent: var(--gold-deep);">
+          <header class="brief-section-head">
+            <span class="brief-no">06</span>
+            <div class="brief-head-copy">
+              <h2>备注<span>/</span><em>NOTICE</em></h2>
+              <p>补充说明与独立声明</p>
+            </div>
+            <span class="brief-code">SEC.06</span>
+          </header>
+          <div class="notice-list">
+            <div class="notice">
+              <span class="notice-mark">!</span>
+              <div>
+                <h3>Tips 1</h3>
+                <p data-config-rich="rules.tip_1">再次提醒，如被 Nova 服务器封禁，我(Lu)概不负责，并且取消资格。</p>
+              </div>
+            </div>
+            <div class="notice">
+              <span class="notice-mark">i</span>
+              <div>
+                <h3>Tips 2</h3>
+                <p data-config-rich="rules.tip_2">本次比赛为个人举办，比赛解释权归 Lu 所有。</p>
+              </div>
+            </div>
+            <div class="notice notice--alert">
+              <span class="notice-mark">※</span>
+              <div>
+                <h3>独立声明</h3>
+                <p data-config-rich="rules.disclaimer">本次比赛和 Nova 管理组无直接关联，与 Nova 管理/赛事组无关，请勿将本比赛与 Nova 管理/赛事组关联。</p>
+              </div>
+            </div>
+          </div>
+          <div class="source-bar">
+            <span>资料整理自 Lu 发布的论坛原帖</span>
+            <a href="https://www.mcnova.top/forum/d/2e94bf11-d043-4fe4-a3c4-1fd61e98e588" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a>
+          </div>
+        </section>
+
+        <section class="rules-cta" aria-label="报名入口">
+          <div class="rules-cta-copy">
+            <span>ENTRY CHANNEL</span>
+            <h2>报名请私聊 Lu</h2>
+            <p>QQ <span data-config="contact.lu_qq">1434231270</span> <i>/</i> 群 <span data-config="contact.qq_group">1135816845</span></p>
+          </div>
+          <div class="rules-cta-actions">
+            <button class="cta-btn cta-btn--gold" type="button" data-copy="1434231270" data-config-copy="contact.lu_qq">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"></path></svg>
+              复制 Lu QQ
+            </button>
+            <a class="cta-btn" href="index.html">返回赛事进程</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer rules-footer">
+      <div class="footer-left">
+        <div class="qq-block">
+          <span class="qq-label">QQ群<span class="qq-colon">：</span></span>
+          <strong class="qq-number" data-config="contact.qq_group">1135816845</strong>
+          <button class="copy-btn" type="button" data-copy="1135816845" data-config-copy="contact.qq_group" aria-label="复制QQ群号">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"></path></svg>
+            <span>复制</span>
+          </button>
+        </div>
+        <p class="footer-sign">LUHVH EVENT / SCHEDULE ORGANIZING COMMITTEE</p>
+      </div>
+      <div class="rules-footer-actions">
+        <a class="footer-link" href="https://www.mcnova.top/forum/d/2e94bf11-d043-4fe4-a3c4-1fd61e98e588" target="_blank" rel="noopener noreferrer">论坛原帖 ↗</a>
+        <a class="more-btn" href="index.html"><span class="more-glow" aria-hidden="true"></span><span>返回赛事进程</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h10"></path><path d="m9.5 5 4 4-4 4"></path></svg></a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config-loader.js"></script>
+  <script src="rules.js"></script>
+</body>
+</html>

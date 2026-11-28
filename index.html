@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030711">
+<title>第一届起床战争HvH / 空岛战争HvH赛事预览 | LuHvH</title>
+<meta name="description" content="第一届起床战争HvH / 空岛战争HvH赛事预览。两侧海选，两场半决赛，一场决赛。LuHvH Event / Schedule Organizing Committee。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+  <div class="ambient" aria-hidden="true">
+    <canvas id="starfield"></canvas>
+    <div class="aurora aurora--left"></div>
+    <div class="aurora aurora--right"></div>
+    <div class="aurora aurora--core"></div>
+    <div class="energy-beam energy-beam--left"></div>
+    <div class="energy-beam energy-beam--right"></div>
+    <div class="grid-floor"></div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="frame" aria-hidden="true">
+    <i class="frame-corner frame-corner--tl"></i>
+    <i class="frame-corner frame-corner--tr"></i>
+    <i class="frame-corner frame-corner--bl"></i>
+    <i class="frame-corner frame-corner--br"></i>
+    <span class="frame-code frame-code--left">LUHVH // 01</span>
+    <span class="frame-code frame-code--right">SYS.READY</span>
+  </div>
+
+  <div class="page">
+    <header class="hero">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-glyph">L</span>
+          <div class="brand-copy">
+            <b>LUHVH</b>
+            <span>EVENT CONTROL</span>
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <span class="live-chip"><i></i>EVENT PREVIEW</span>
+          <span class="topbar-divider"></span>
+          <span>SEASON 01</span>
+          <span class="topbar-divider"></span>
+          <span class="topbar-id">#BEDWARS&nbsp;/&nbsp;SKYWARS&nbsp;HVH</span>
+        </div>
+      </div>
+
+      <div class="hero-body">
+        <p class="eyebrow"><span class="eyebrow-index">01</span><span>BEDWARS × SKYWARS</span><span class="eyebrow-line"></span><span>HVH TOURNAMENT</span></p>
+        <h1 class="hero-title" aria-label="第一届起床战争HvH/空岛战争HvH赛事预览" data-config-aria="event.title_full">
+          <span class="t-pre" data-config="event.title_pre">第一届</span><span class="t-cn" data-config="event.title_left">起床战争</span><span class="t-en">HvH</span><span class="t-slash">/</span><span class="t-cn t-cn--right" data-config="event.title_right">空岛战争</span><span class="t-en t-en--right">HvH</span><span class="t-tail" data-config="event.title_tail">赛事预览</span>
+        </h1>
+        <p class="hero-sub">
+          <span class="sub-label">组织全称：</span>
+          <span class="sub-en" data-config="event.org_en">LuHvH Event/Schedule Organizing Committee</span>
+          <span class="sub-pipe">|</span>
+          <span class="sub-cn" data-config="event.org_cn">LuHvH赛事/赛程组委会</span>
+          <span class="sub-aside" data-config="event.org_note">（虽然就我一个人qwq）</span>
+        </p>
+      </div>
+
+      <div class="hero-ruler" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="bracket-section" aria-labelledby="bracketTitle">
+        <div class="section-bar">
+          <div class="section-heading">
+            <span class="section-index">01</span>
+            <div>
+              <h2 id="bracketTitle">赛事进程<span class="cn-sep">/</span><em>TOURNAMENT BRACKET</em></h2>
+              <p class="section-sub">两侧海选 · 两场半决赛 · 一场决赛</p>
+            </div>
+          </div>
+          <div class="bracket-actions">
+            <div class="match-counter" aria-live="polite">
+              <span id="progressCount">00<small>/15</small></span>
+              <em>MATCHES</em>
+            </div>
+            <button class="ctrl-btn ctrl-btn--ini debug-only" id="configBtn" type="button" title="载入 config.ini 选手名单" aria-label="载入 config.ini 选手名单">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8"></path><path d="m4.8 7.2 3.2 3.2 3.2-3.2"></path><path d="M3 13h10"></path></svg>
+              <span>INI</span>
+            </button>
+            <input class="config-file" id="configFile" type="file" accept=".ini,text/plain" hidden>
+            <button class="ctrl-btn ctrl-btn--play" id="demoBtn" type="button" aria-label="按 config.ini 配置演示赛果">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.8 13 8l-9 5.2V2.8Z"></path></svg>
+              <span>演示赛果</span>
+            </button>
+            <button class="ctrl-btn" id="resetBtn" type="button" title="清空所有已选择的晋级结果">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 5.2A5.7 5.7 0 1 0 13.2 10"></path><path d="M13 2v3.5H9.5"></path></svg>
+              <span>重置</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-rail" id="progressRail" aria-hidden="true"></div>
+
+        <div class="bracket-shell">
+          <div class="mobile-bracket-nav" id="mobileBracketNav" aria-label="对阵图快速定位">
+            <button type="button" data-jump="start" class="is-active"><span>‹</span>左半区</button>
+            <button type="button" data-jump="final"><span>◆</span>决赛</button>
+            <button type="button" data-jump="end">右半区<span>›</span></button>
+          </div>
+          <div class="bracket-scroll" id="bracketScroll">
+            <div class="bracket" id="bracket">
+              <div class="round-labels" id="roundLabels" aria-hidden="true"></div>
+              <div class="bracket-canvas" id="bracketCanvas">
+                <span class="bracket-watermark bracket-watermark--left" aria-hidden="true">海选</span>
+                <span class="bracket-watermark bracket-watermark--right" aria-hidden="true">海选</span>
+                <div class="final-pressure" aria-hidden="true"></div>
+                <div class="final-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 48 48"><path d="M15 9h18v9a9 9 0 0 1-18 0V9Z"></path><path d="M15 12H9v3a6 6 0 0 0 6 6"></path><path d="M33 12h6v3a6 6 0 0 1-6 6"></path><path d="M24 27v6"></path><path d="M18 38h12"></path><path d="M20.5 33h7l2 5h-11l2-5Z"></path></svg>
+                  <span>CHAMPIONSHIP</span>
+                </div>
+                <div class="columns" id="columns"></div>
+                <svg class="links" id="links" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+                <div class="champion" id="champion" hidden>
+                  <span class="champion-kicker"><i></i>CHAMPION<i></i></span>
+                  <strong id="championName">—</strong>
+                  <span class="champion-sub">第一届起床战争HvH / 空岛战争HvH 冠军</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="scroll-hint" aria-hidden="true">← 左右滑动查看完整对阵 →</p>
+        </div>
+
+        <div class="bracket-meta">
+          <div class="format-flow" aria-label="赛制：八场海选，两场半决赛，一场决赛">
+            <span class="flow-node"><i class="flow-dot flow-dot--cyan"></i>海选 <b>8</b></span>
+            <span class="flow-arrow"></span>
+            <span class="flow-node"><i class="flow-dot flow-dot--violet"></i>半决赛 <b>2</b></span>
+            <span class="flow-arrow"></span>
+            <span class="flow-node flow-node--gold"><i class="flow-dot flow-dot--gold"></i>决赛 <b>1</b></span>
+          </div>
+          <div class="meta-side">
+            <span class="config-state debug-only" id="configState"><i></i><span id="configStateText">名单：默认 None</span></span>
+          </div>
+        </div>
+
+        <div class="result-bar" aria-label="赛事数据与组别胜利者">
+          <div class="result-cell result-cell--count">
+            <span class="result-en">PARTICIPANTS</span>
+            <strong><span data-config="competition.participants">16</span><small>人</small></strong>
+            <em>参赛人数</em>
+          </div>
+          <div class="result-cell">
+            <span class="result-en">QUALIFIER WINNERS</span>
+            <strong id="qualifierWinners">待定</strong>
+            <em>海选组胜利者</em>
+          </div>
+          <div class="result-cell">
+            <span class="result-en">SEMIFINAL WINNERS</span>
+            <strong id="semifinalWinners">待定</strong>
+            <em>半决赛组胜利者</em>
+          </div>
+          <div class="result-cell result-cell--final">
+            <span class="result-en">FINAL WINNER</span>
+            <strong id="finalWinner">待定</strong>
+            <em>决赛组胜利者</em>
+          </div>
+        </div>
+      </section>
+
+      <section class="prize-section" aria-labelledby="prizeTitle">
+        <div class="prize-heading">
+          <div class="prize-title-wrap">
+            <span class="section-index section-index--gold">02</span>
+            <h2 id="prizeTitle"><span class="prize-title-cn">奖励：</span><em>PRIZE POOL</em></h2>
+          </div>
+          <p class="prize-note"><span></span>冠军 / 亚军奖励任选其一，季军奖励固定</p>
+        </div>
+
+        <div class="prize-board">
+          <article class="prize-row prize-row--champion">
+            <div class="prize-rank">
+              <span class="rank-no">01</span>
+              <div class="rank-copy"><b>冠军<span class="rank-colon">：</span></b><em>CHAMPION</em></div>
+              <svg class="rank-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 7.8 11 12 4.8 16.2 11l4.3-3.5-1.7 11.2H5.2L3.5 7.5Z"></path><path d="M6 19.2h12"></path></svg>
+            </div>
+            <div class="prize-items">
+              <span class="prize-item prize-item--hero" data-config="rewards.champion_1">OpenVape V4.21</span>
+              <span class="prize-sep">/</span>
+              <span class="prize-item" data-config="rewards.champion_2">网易我的世界电脑公益外挂</span>
+              <span class="prize-sep">/</span>
+              <span class="prize-item" data-config="rewards.champion_3">网易我的世界手机版公益外挂</span>
+              <span class="prize-sep">/</span>
+              <span class="prize-item" data-config="rewards.champion_4">PCL2可下载我的世界的版本</span>
+              <span class="prize-pick">任选其一</span>
+            </div>
+          </article>
+
+          <article class="prize-row prize-row--runner">
+            <div class="prize-rank">
+              <span class="rank-no">02</span>
+              <div class="rank-copy"><b>亚军<span class="rank-colon">：</span></b><em>RUNNER-UP</em></div>
+              <svg class="rank-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19 6v6.2c0 4.7-3 7.2-7 8.6-4-1.4-7-3.9-7-8.6V6l7-2.8Z"></path><path d="m8.8 11.8 2.2 2.2 4.4-4.4"></path></svg>
+            </div>
+            <div class="prize-items">
+              <span class="prize-item" data-config="rewards.runner_1">网易我的世界电脑版公益外挂</span>
+              <span class="prize-sep">/</span>
+              <span class="prize-item" data-config="rewards.runner_2">网易我的世界手机版公益外挂</span>
+              <span class="prize-sep">/</span>
+              <span class="prize-item" data-config="rewards.runner_3">PCL2可下载我的世界的版本</span>
+              <span class="prize-pick">任选其一</span>
+            </div>
+          </article>
+
+          <article class="prize-row prize-row--third">
+            <div class="prize-rank">
+              <span class="rank-no">03</span>
+              <div class="rank-copy"><b>季军<span class="rank-colon">：</span></b><em>THIRD PLACE</em></div>
+              <svg class="rank-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="5.5"></circle><path d="m8.5 9.5-2-5 3.5 2L12 3l2 3.5 3.5-2-2 5"></path><path d="m10.5 12.8 1.5-.9 1.5.9-.4 1.7h-2.2l-.4-1.7Z"></path></svg>
+            </div>
+            <div class="prize-items">
+              <span class="prize-item" data-config="rewards.third_1">PCL2可下载我的世界的版本</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <div class="qq-block">
+          <span class="qq-label">QQ群<span class="qq-colon">：</span></span>
+          <strong class="qq-number" id="qqNumber" data-config="contact.qq_group">1135816845</strong>
+          <button class="copy-btn" id="copyBtn" type="button" aria-label="复制QQ群号" data-copy="1135816845" data-config-copy="contact.qq_group">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"></path></svg>
+            <span>复制</span>
+          </button>
+        </div>
+        <p class="footer-sign">LUHVH EVENT / SCHEDULE ORGANIZING COMMITTEE</p>
+      </div>
+      <a class="more-btn" href="rules.html" aria-label="查看赛事规则与报名详情">
+        <span class="more-glow" aria-hidden="true"></span>
+        <span>更多...</span>
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h10"></path><path d="m9.5 5 4 4-4 4"></path></svg>
+      </a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <noscript><div class="noscript">请启用 JavaScript 以查看赛事对阵图。</div></noscript>
+  <script src="config-loader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
